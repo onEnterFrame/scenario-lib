@@ -36,7 +36,7 @@ export const useSessionStore = defineStore('session', {
       this.loading = true
       this.error = null
       try {
-        const session = await api.post('sessions', { rolePlayId, learnerId })
+        const session = await api.post('sessions', { role_play_id: rolePlayId, learner_id: learnerId })
         this.currentSession = session
         this.sessions.push(session)
         return session
