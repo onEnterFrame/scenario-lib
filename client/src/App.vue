@@ -4,24 +4,33 @@ import { useRoute, RouterLink } from 'vue-router'
 import {
   BuildingLibraryIcon,
   PlusCircleIcon,
-  PlayCircleIcon,
   ChartBarIcon,
   Cog6ToothIcon,
   Bars3Icon,
   XMarkIcon,
   ChevronRightIcon,
   PresentationChartLineIcon,
+  BeakerIcon,
 } from '@heroicons/vue/24/outline'
 
 const route = useRoute()
 const sidebarOpen = ref(false)
 
-const navigation = [
-  { name: 'Library', href: '/', icon: BuildingLibraryIcon, section: 'library' },
-  { name: 'Create', href: '/create', icon: PlusCircleIcon, section: 'create' },
-  { name: 'Sessions', href: '/reports', icon: PlayCircleIcon, section: 'sessions' },
-  { name: 'Reports', href: '/reports', icon: ChartBarIcon, section: 'reports' },
-  { name: 'Analytics', href: '/analytics', icon: PresentationChartLineIcon, section: 'analytics' },
+const navGroups = [
+  {
+    label: 'Build',
+    items: [
+      { name: 'Library', href: '/', icon: BuildingLibraryIcon, section: 'library' },
+      { name: 'Create', href: '/create', icon: PlusCircleIcon, section: 'create' },
+    ],
+  },
+  {
+    label: 'Measure',
+    items: [
+      { name: 'Reports', href: '/reports', icon: ChartBarIcon, section: 'reports' },
+      { name: 'Analytics', href: '/analytics', icon: PresentationChartLineIcon, section: 'analytics' },
+    ],
+  },
 ]
 
 const isFullscreen = computed(() => route.meta.fullscreen)
@@ -57,7 +66,7 @@ function closeSidebar() {
     >
       <div
         v-if="sidebarOpen"
-        class="fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm lg:hidden"
+        class="fixed inset-0 z-40 bg-slate-900/60 lg:hidden"
         @click="closeSidebar"
       />
     </transition>
@@ -75,37 +84,46 @@ function closeSidebar() {
         v-if="sidebarOpen"
         class="fixed inset-y-0 left-0 z-50 w-72 bg-white shadow-xl lg:hidden"
       >
+        <!-- Brand -->
         <div class="flex h-16 items-center justify-between px-6">
-          <span class="text-lg font-bold text-slate-900 tracking-tight">Scenario Lab</span>
+          <RouterLink to="/" class="flex items-center gap-2" @click="closeSidebar">
+            <BeakerIcon class="h-5 w-5 text-indigo-600" />
+            <span class="text-lg font-bold text-slate-900 tracking-tight">Scenario Lab</span>
+          </RouterLink>
           <button
             @click="closeSidebar"
-            class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-all duration-200"
+            class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors duration-200"
           >
             <XMarkIcon class="h-5 w-5" />
           </button>
         </div>
-        <nav class="px-3 py-2">
-          <RouterLink
-            v-for="item in navigation"
-            :key="item.name"
-            :to="item.href"
-            @click="closeSidebar"
-            :class="[
-              currentSection === item.section
-                ? 'bg-indigo-600 text-white'
-                : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900',
-              'group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 mb-1',
-            ]"
-          >
-            <component
-              :is="item.icon"
+
+        <!-- Grouped nav -->
+        <nav class="px-3 py-2 space-y-6">
+          <div v-for="group in navGroups" :key="group.label">
+            <p class="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-widest text-slate-400">{{ group.label }}</p>
+            <RouterLink
+              v-for="item in group.items"
+              :key="item.name"
+              :to="item.href"
+              @click="closeSidebar"
               :class="[
-                currentSection === item.section ? 'text-white' : 'text-slate-400 group-hover:text-slate-600',
-                'h-5 w-5 flex-shrink-0 transition-colors duration-200',
+                currentSection === item.section
+                  ? 'bg-indigo-600 text-white'
+                  : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900',
+                'group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-200 mb-0.5',
               ]"
-            />
-            {{ item.name }}
-          </RouterLink>
+            >
+              <component
+                :is="item.icon"
+                :class="[
+                  currentSection === item.section ? 'text-white' : 'text-slate-400 group-hover:text-slate-600',
+                  'h-5 w-5 flex-shrink-0 transition-colors duration-200',
+                ]"
+              />
+              {{ item.name }}
+            </RouterLink>
+          </div>
         </nav>
       </div>
     </transition>
@@ -113,37 +131,48 @@ function closeSidebar() {
     <!-- Desktop sidebar -->
     <div class="hidden lg:fixed lg:inset-y-0 lg:z-30 lg:flex lg:w-64 lg:flex-col">
       <div class="flex grow flex-col overflow-y-auto bg-white border-r border-slate-200">
+        <!-- Brand -->
         <div class="flex h-16 items-center px-6">
-          <span class="text-lg font-bold text-slate-900 tracking-tight">Scenario Lab</span>
+          <RouterLink to="/" class="flex items-center gap-2">
+            <BeakerIcon class="h-5 w-5 text-indigo-600" />
+            <span class="text-lg font-bold text-slate-900 tracking-tight">Scenario Lab</span>
+          </RouterLink>
         </div>
+
+        <!-- Grouped nav -->
         <nav class="flex flex-1 flex-col px-3 py-2">
-          <ul class="flex flex-1 flex-col gap-1">
-            <li v-for="item in navigation" :key="item.name">
-              <RouterLink
-                :to="item.href"
-                :class="[
-                  currentSection === item.section
-                    ? 'bg-indigo-600 text-white'
-                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900',
-                  'group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200',
-                ]"
-              >
-                <component
-                  :is="item.icon"
-                  :class="[
-                    currentSection === item.section ? 'text-white' : 'text-slate-400 group-hover:text-slate-600',
-                    'h-5 w-5 flex-shrink-0 transition-colors duration-200',
-                  ]"
-                />
-                {{ item.name }}
-              </RouterLink>
-            </li>
-          </ul>
+          <div class="flex flex-1 flex-col space-y-6">
+            <div v-for="group in navGroups" :key="group.label">
+              <p class="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-widest text-slate-400">{{ group.label }}</p>
+              <ul class="space-y-0.5">
+                <li v-for="item in group.items" :key="item.name">
+                  <RouterLink
+                    :to="item.href"
+                    :class="[
+                      currentSection === item.section
+                        ? 'bg-indigo-600 text-white'
+                        : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900',
+                      'group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-200',
+                    ]"
+                  >
+                    <component
+                      :is="item.icon"
+                      :class="[
+                        currentSection === item.section ? 'text-white' : 'text-slate-400 group-hover:text-slate-600',
+                        'h-5 w-5 flex-shrink-0 transition-colors duration-200',
+                      ]"
+                    />
+                    {{ item.name }}
+                  </RouterLink>
+                </li>
+              </ul>
+            </div>
+          </div>
 
           <div class="mt-auto pb-4">
             <RouterLink
               to="/settings"
-              class="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-all duration-200"
+              class="group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors duration-200"
             >
               <Cog6ToothIcon class="h-5 w-5 text-slate-400 group-hover:text-slate-600 transition-colors duration-200" />
               Settings
@@ -156,10 +185,10 @@ function closeSidebar() {
     <!-- Main content area -->
     <div class="lg:pl-64">
       <!-- Top bar -->
-      <div class="sticky top-0 z-20 flex h-16 items-center gap-4 border-b border-slate-200 bg-white/80 backdrop-blur-sm px-4 sm:px-6 lg:px-8">
+      <div class="sticky top-0 z-20 flex h-14 items-center gap-4 border-b border-slate-200 bg-white px-4 sm:px-6 lg:px-8">
         <button
           @click="sidebarOpen = true"
-          class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-all duration-200 lg:hidden"
+          class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors duration-200 lg:hidden"
         >
           <Bars3Icon class="h-6 w-6" />
         </button>

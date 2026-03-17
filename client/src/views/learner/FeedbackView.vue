@@ -21,6 +21,7 @@ const router = useRouter()
 const sessionStore = useSessionStore()
 
 const loading = ref(true)
+const revealed = ref(false)
 const exportMenuOpen = ref(false)
 
 const session = ref(null)
@@ -59,6 +60,8 @@ onMounted(async () => {
     // Error handled
   } finally {
     loading.value = false
+    // Trigger staggered reveal after data arrives
+    setTimeout(() => { revealed.value = true }, 100)
   }
 })
 
@@ -150,6 +153,8 @@ function tryAgain() {
               v-for="(strength, i) in evaluation.strengths"
               :key="i"
               class="flex items-start gap-2.5"
+              :class="revealed ? 'animate-fade-in-up' : 'opacity-0'"
+              :style="revealed ? { animationDelay: `${i * 120}ms` } : {}"
             >
               <CheckCircleIcon class="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" />
               <span class="text-sm text-slate-700 leading-relaxed">{{ strength }}</span>
@@ -165,6 +170,8 @@ function tryAgain() {
               v-for="(item, i) in evaluation.missed_opportunities"
               :key="i"
               class="flex items-start gap-2.5"
+              :class="revealed ? 'animate-fade-in-up' : 'opacity-0'"
+              :style="revealed ? { animationDelay: `${(i + (evaluation.strengths?.length || 0)) * 120}ms` } : {}"
             >
               <ExclamationTriangleIcon class="h-5 w-5 text-amber-500 mt-0.5 flex-shrink-0" />
               <span class="text-sm text-slate-700 leading-relaxed">{{ item }}</span>

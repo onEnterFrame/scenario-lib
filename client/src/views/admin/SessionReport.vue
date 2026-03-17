@@ -153,15 +153,21 @@ const columns = [
     </div>
 
     <!-- Empty State -->
-    <EmptyState
+    <div
       v-else-if="sessionStore.sessions.length === 0"
-      title="No sessions yet"
-      description="Sessions will appear here once learners start completing role plays."
+      class="flex flex-col items-center justify-center py-16 px-6 text-center"
     >
-      <template #icon>
-        <PlayCircleIcon class="h-10 w-10 text-slate-300" />
-      </template>
-    </EmptyState>
+      <div class="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 mb-4">
+        <PlayCircleIcon class="h-6 w-6 text-indigo-400" />
+      </div>
+      <h3 class="text-base font-semibold text-slate-900 mb-1">No sessions yet</h3>
+      <p class="text-sm text-slate-500 max-w-xs mb-5">
+        When learners launch a published role play and complete a voice session, their results show up here.
+      </p>
+      <button @click="router.push('/')" class="btn-secondary text-sm">
+        Go to Library
+      </button>
+    </div>
 
     <!-- Table -->
     <div v-else class="card overflow-hidden">

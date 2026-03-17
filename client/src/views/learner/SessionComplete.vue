@@ -55,15 +55,12 @@ onUnmounted(() => {
   <div class="flex items-center justify-center min-h-[60vh]">
     <div class="text-center max-w-md space-y-8">
       <!-- Animated Indicator -->
-      <div class="relative mx-auto h-24 w-24">
-        <div class="absolute inset-0 rounded-full bg-indigo-100 animate-ping opacity-30" />
-        <div class="absolute inset-2 rounded-full bg-indigo-100 animate-ping opacity-40" style="animation-delay: 300ms" />
-        <div class="relative flex h-24 w-24 items-center justify-center rounded-full bg-indigo-100">
-          <div class="flex gap-1.5">
-            <span class="h-3 w-3 rounded-full bg-indigo-600 animate-bounce" style="animation-delay: 0ms" />
-            <span class="h-3 w-3 rounded-full bg-indigo-600 animate-bounce" style="animation-delay: 150ms" />
-            <span class="h-3 w-3 rounded-full bg-indigo-600 animate-bounce" style="animation-delay: 300ms" />
-          </div>
+      <div class="relative mx-auto h-20 w-20">
+        <div class="absolute inset-0 rounded-full bg-indigo-100 animate-ping opacity-25" />
+        <div class="relative flex h-20 w-20 items-center justify-center rounded-full bg-indigo-100">
+          <svg class="h-8 w-8 text-indigo-600 animate-spin" style="animation-duration: 3s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" d="M12 3a9 9 0 0 1 9 9" />
+          </svg>
         </div>
       </div>
 
@@ -87,9 +84,9 @@ onUnmounted(() => {
             ]"
           >
             <svg v-if="stage.done.value" class="h-3.5 w-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+              <path class="animate-draw-check" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
             </svg>
-            <div v-else class="h-2 w-2 rounded-full bg-slate-400 animate-pulse" />
+            <div v-else class="h-1.5 w-1.5 rounded-full bg-slate-400 animate-pulse" />
           </div>
           <span
             :class="[
