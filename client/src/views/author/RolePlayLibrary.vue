@@ -224,7 +224,7 @@ function statusBorderClass(status) {
         </button>
 
         <button
-          @click="router.push('/coaches/new/edit')"
+          @click="router.push('/create/from-library')"
           class="card p-5 text-left group cursor-pointer hover:shadow-md hover:ring-slate-300 transition-all duration-200"
         >
           <div class="flex items-start gap-3">

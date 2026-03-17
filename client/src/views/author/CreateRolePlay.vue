@@ -17,7 +17,7 @@ const options = [
     iconBg: 'bg-indigo-50',
     iconColor: 'text-indigo-600',
     ringHover: 'hover:ring-indigo-300',
-    href: '/',
+    href: '/create/from-library',
   },
   {
     title: 'Start from Documents',

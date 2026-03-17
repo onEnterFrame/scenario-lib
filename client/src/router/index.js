@@ -14,6 +14,12 @@ const routes = [
     meta: { title: 'Create Role Play', section: 'create' },
   },
   {
+    path: '/create/from-library',
+    name: 'from-library',
+    component: () => import('../views/author/BuildFromLibrary.vue'),
+    meta: { title: 'Build from Library', section: 'create' },
+  },
+  {
     path: '/create/from-docs',
     name: 'from-docs',
     component: () => import('../views/author/StartFromDocs.vue'),
