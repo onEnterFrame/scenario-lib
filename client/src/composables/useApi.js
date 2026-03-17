@@ -9,8 +9,10 @@ class ApiError extends Error {
   }
 }
 
+const API_BASE = import.meta.env.VITE_API_URL || '/api'
+
 async function request(method, path, body = null) {
-  const url = `/api/${path.replace(/^\//, '')}`
+  const url = `${API_BASE}/${path.replace(/^\//, '')}`
 
   const options = {
     method,
